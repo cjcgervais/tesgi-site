@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const posts = Object.values(import.meta.glob('./*.md', { eager: true })) as any[];
+posts.sort((a, b) => String(b.frontmatter.date).localeCompare(String(a.frontmatter.date)));
+---
+<Base title="Devlog">
+  <h1>Devlog</h1>
+  <p class="lede">Notes from the workshop. To add a post, copy a .md file in src/pages/devlog/ and change it.</p>
+  {posts.map((p) => (
+    <div class="card" style="margin-bottom:1rem">
+      <h3><a href={p.url}>{p.frontmatter.title}</a></h3>
+      <small>{p.frontmatter.date}</small>
+      <p>{p.frontmatter.summary}</p>
+    </div>
+  ))}
+</Base>

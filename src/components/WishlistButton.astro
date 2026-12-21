@@ -1,0 +1,6 @@
+---
+import { site } from '../site';
+---
+{site.steamUrl
+  ? <a class="btn" href={site.steamUrl}>Wishlist on Steam</a>
+  : <a class="btn" aria-disabled="true">Steam page coming soon</a>}

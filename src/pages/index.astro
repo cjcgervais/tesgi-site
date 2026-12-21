@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import WishlistButton from '../components/WishlistButton.astro';
+import { site } from '../site';
+
+const posts = Object.values(import.meta.glob('./devlog/*.md', { eager: true })) as any[];
+posts.sort((a, b) => String(b.frontmatter.date).localeCompare(String(a.frontmatter.date)));
+const latest = posts.slice(0, 3);
+---
+<Base>
+  <!-- TODO: swap for key art or a looping trailer clip (public/media/hero.jpg or .mp4) -->
+  <div class="hero"><span class="placeholder">Key art / trailer goes here</span></div>
+
+  <h1>{site.game}</h1>
+  <p class="lede">
+    <span class="todo">DRAFT pitch, rewrite in your words:</span>
+    Fly, ride and fight through a frozen Northern Ontario winter: bush planes on skis,
+    snowmachines and a living 1970s mining country.
+  </p>
+  <div class="actions">
+    <WishlistButton />
+    <a class="btn ghost" href={site.gamePath}>About the game</a>
+  </div>
+
+  <h2>Latest from the devlog</h2>
+  <div class="grid">
+    {latest.map((p) => (
+      <a class="card" href={p.url} style="text-decoration:none">
+        <h3>{p.frontmatter.title}</h3>
+        <small>{p.frontmatter.date}</small>
+        <p>{p.frontmatter.summary}</p>
+      </a>
+    ))}
+  </div>
+
+  <h2>The studio</h2>
+  <p>
+    {site.studio}, {site.studioLong}, is an independent studio in {site.location}, building
+    small worlds that behave like big ones. <a href="/about/">More about us</a>.
+  </p>
+</Base>

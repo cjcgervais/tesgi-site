@@ -1,0 +1,88 @@
+/* Greyscale world, one warm colour for the things you act on:
+   the same rule as the game's art (grey map, coloured vehicles). */
+:root {
+  --ink: #e9ecef;
+  --ink-dim: #a7afb7;
+  --bg: #15181b;
+  --bg-raised: #1e2226;
+  --line: #2d3338;
+  --accent: #e8792b; /* the one colour */
+  --max: 68rem;
+  --radius: 10px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+img, video { max-width: 100%; display: block; }
+a { color: var(--ink); text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+
+header.site {
+  border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(6px);
+}
+header.site .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; min-height: 3.75rem; flex-wrap: wrap;
+}
+.brand { font-weight: 800; letter-spacing: 0.04em; text-decoration: none; font-size: 1.25rem; }
+.brand span { color: var(--accent); }
+nav.main { display: flex; gap: 1.1rem; flex-wrap: wrap; }
+nav.main a { text-decoration: none; color: var(--ink-dim); font-size: 0.95rem; }
+nav.main a:hover, nav.main a[aria-current='page'] { color: var(--ink); }
+
+main { padding: 2.5rem 0 4rem; }
+h1, h2, h3 { line-height: 1.2; }
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin: 0 0 0.75rem; }
+h2 { font-size: 1.6rem; margin-top: 2.5rem; }
+.lede { font-size: 1.2rem; color: var(--ink-dim); max-width: 42rem; }
+
+.btn {
+  display: inline-block; padding: 0.8rem 1.4rem; border-radius: var(--radius);
+  background: var(--accent); color: #111; font-weight: 700; text-decoration: none;
+}
+.btn:hover { color: #111; filter: brightness(1.1); }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.btn.ghost:hover { border-color: var(--ink-dim); }
+.btn[aria-disabled='true'] { opacity: 0.55; pointer-events: none; }
+.actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.5rem; }
+
+.hero {
+  aspect-ratio: 16 / 7; border-radius: var(--radius); overflow: hidden;
+  background: linear-gradient(180deg, #3a4148 0%, #23282c 55%, #d7dde2 56%, #aab3ba 100%);
+  display: grid; place-items: center; color: #0e1113; margin-bottom: 2rem;
+  border: 1px solid var(--line);
+}
+.placeholder {
+  font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase;
+  background: rgb(255 255 255 / 0.7); padding: 0.35rem 0.7rem; border-radius: 6px;
+}
+
+.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.card {
+  background: var(--bg-raised); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 1.25rem;
+}
+.card h3 { margin-top: 0; }
+.shot {
+  aspect-ratio: 16 / 9; border-radius: var(--radius); background: var(--bg-raised);
+  border: 1px dashed var(--line); display: grid; place-items: center; color: var(--ink-dim);
+}
+
+table.facts { border-collapse: collapse; width: 100%; max-width: 40rem; }
+table.facts th, table.facts td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.facts th { color: var(--ink-dim); font-weight: 600; width: 11rem; }
+
+.todo { color: var(--accent); font-weight: 600; }
+
+footer.site { border-top: 1px solid var(--line); padding: 2rem 0; color: var(--ink-dim); font-size: 0.9rem; }
+footer.site .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+footer.site a { color: var(--ink-dim); }

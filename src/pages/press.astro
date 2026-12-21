@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+---
+<Base title="Press kit" description={`Press kit for ${site.game} and ${site.studio}.`}>
+  <h1>Press kit</h1>
+  <p class="lede">Everything you need to write about {site.game}. Use any of it freely in coverage and videos.</p>
+
+  <h2>Fact sheet</h2>
+  <table class="facts">
+    <tr><th>Developer</th><td>{site.studio} ({site.studioLong})</td></tr>
+    <tr><th>Based in</th><td>{site.location}</td></tr>
+    <tr><th>Game</th><td>{site.game}</td></tr>
+    <tr><th>Platforms</th><td><span class="todo">TODO</span></td></tr>
+    <tr><th>Release</th><td><span class="todo">TODO</span></td></tr>
+    <tr><th>Press contact</th><td><a href={`mailto:${site.email.press}`}>{site.email.press}</a></td></tr>
+  </table>
+
+  <h2>Description</h2>
+  <p><span class="todo">TODO:</span> short (50 words) and long (200 words) versions of the pitch.</p>
+
+  <h2>Downloads</h2>
+  <ul>
+    <li><span class="todo">TODO:</span> logos (PNG + SVG, light and dark): public/press/logos.zip</li>
+    <li><span class="todo">TODO:</span> key art, full resolution</li>
+    <li><span class="todo">TODO:</span> screenshots, full resolution: public/press/screenshots.zip</li>
+    <li><span class="todo">TODO:</span> trailer link</li>
+  </ul>
+
+  <h2>Streaming and video</h2>
+  <p>You are welcome to stream and monetize videos of {site.game}. <span class="todo">confirm this policy</span></p>
+</Base>

@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import WishlistButton from '../components/WishlistButton.astro';
+import { site } from '../site';
+
+// TODO: rewrite every feature in your words; these are placeholders.
+const features = [
+  { title: 'Bush flying', text: 'A bush plane on skis. TODO: describe flying.' },
+  { title: 'Snowmachines', text: 'Ride the trails and the snowpark. TODO: describe the sleds.' },
+  { title: 'A real winter world', text: 'Towns, roads and slag hills of 1972 mining country. TODO.' },
+  { title: 'Fight for the map', text: 'TODO: describe the combat and conquest loop.' },
+];
+// TODO: drop screenshots into public/media/shots/ and list them here.
+const shots: string[] = [];
+---
+<Base title={site.game} description={`${site.game}: a winter flight and snowmachine game by ${site.studio}.`}>
+  <div class="hero"><span class="placeholder">Trailer embed goes here</span></div>
+  <h1>{site.game}</h1>
+  <p class="lede"><span class="todo">DRAFT:</span> one paragraph that says what the player does in the first ten minutes.</p>
+  <div class="actions"><WishlistButton /></div>
+
+  <h2>Features</h2>
+  <div class="grid">
+    {features.map((f) => <div class="card"><h3>{f.title}</h3><p>{f.text}</p></div>)}
+  </div>
+
+  <h2>Screenshots</h2>
+  <div class="grid">
+    {shots.length
+      ? shots.map((s) => <img src={s} alt={`${site.game} screenshot`} loading="lazy" style="border-radius:10px" />)
+      : [1, 2, 3, 4, 5, 6].map((n) => <div class="shot">Screenshot {n}</div>)}
+  </div>
+
+  <h2>Platforms and release</h2>
+  <table class="facts">
+    <tr><th>Platform</th><td>Windows PC (Steam) <span class="todo">confirm</span></td></tr>
+    <tr><th>Release</th><td><span class="todo">TODO: window, e.g. "2027"</span></td></tr>
+    <tr><th>Price</th><td><span class="todo">TBA</span></td></tr>
+  </table>
+</Base>

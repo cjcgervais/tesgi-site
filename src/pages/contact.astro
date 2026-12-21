@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+const socials = Object.entries(site.social).filter(([, url]) => url);
+---
+<Base title="Contact">
+  <h1>Contact</h1>
+  <table class="facts">
+    <tr><th>General</th><td><a href={`mailto:${site.email.hello}`}>{site.email.hello}</a></td></tr>
+    <tr><th>Press</th><td><a href={`mailto:${site.email.press}`}>{site.email.press}</a></td></tr>
+    <tr><th>Support</th><td><a href={`mailto:${site.email.support}`}>{site.email.support}</a></td></tr>
+    {socials.map(([name, url]) => <tr><th>{name}</th><td><a href={url}>{url}</a></td></tr>)}
+  </table>
+
+  <h2>Newsletter</h2>
+  <p>
+    <span class="todo">TODO:</span> mailing-list signup (Buttondown or Kit) with an unticked
+    consent checkbox, as Canada's anti-spam law (CASL) requires, plus a privacy policy link.
+  </p>
+</Base>
