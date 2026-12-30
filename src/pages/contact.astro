@@ -11,10 +11,4 @@ const socials = Object.entries(site.social).filter(([, url]) => url);
     <tr><th>Support</th><td><a href={`mailto:${site.email.support}`}>{site.email.support}</a></td></tr>
     {socials.map(([name, url]) => <tr><th>{name}</th><td><a href={url}>{url}</a></td></tr>)}
   </table>
-
-  <h2>Newsletter</h2>
-  <p>
-    <span class="todo">TODO:</span> mailing-list signup (Buttondown or Kit) with an unticked
-    consent checkbox, as Canada's anti-spam law (CASL) requires, plus a privacy policy link.
-  </p>
 </Base>

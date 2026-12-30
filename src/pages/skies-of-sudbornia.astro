@@ -1,40 +1,29 @@
 ---
 import Base from '../layouts/Base.astro';
 import WishlistButton from '../components/WishlistButton.astro';
+import Trailer from '../components/Trailer.astro';
 import { site } from '../site';
 
-// TODO: rewrite every feature in your words; these are placeholders.
-const features = [
-  { title: 'Bush flying', text: 'A bush plane on skis. TODO: describe flying.' },
-  { title: 'Snowmachines', text: 'Ride the trails and the snowpark. TODO: describe the sleds.' },
-  { title: 'A real winter world', text: 'Towns, roads and slag hills of 1972 mining country. TODO.' },
-  { title: 'Fight for the map', text: 'TODO: describe the combat and conquest loop.' },
+// The words about the game are written by the studio's writer. Leave the blank below.
+const shots = [
+  { img: 'exit', alt: 'A pilot in a wingsuit beside a blue plane above a small snowy planet' },
+  { img: 'wingsuit', alt: 'Wingsuit flight over a forest' },
+  { img: 'canopy', alt: 'A pilot under an orange and white parachute above a snow-covered town' },
+  { img: 'canopy-close', alt: 'Close view of a pilot in a black helmet and sunglasses under a parachute' },
+  { img: 'bush-plane', alt: 'A plane on skis parked in the snow, with a gun at the rear seat' },
+  { img: 'gunner', alt: 'A gunner sitting in the rear seat of a white and blue plane in the snow' },
 ];
-// TODO: drop screenshots into public/media/shots/ and list them here.
-const shots: string[] = [];
 ---
-<Base title={site.game} description={`${site.game}: a winter flight and snowmachine game by ${site.studio}.`}>
-  <div class="hero"><span class="placeholder">Trailer embed goes here</span></div>
+<Base title={site.game} description={`${site.game}, a game by ${site.studio}.`}>
+  <Trailer />
   <h1>{site.game}</h1>
-  <p class="lede"><span class="todo">DRAFT:</span> one paragraph that says what the player does in the first ten minutes.</p>
+  {import.meta.env.DEV && <p class="lede"><span class="todo">Words go here</span></p>}
   <div class="actions"><WishlistButton /></div>
 
-  <h2>Features</h2>
-  <div class="grid">
-    {features.map((f) => <div class="card"><h3>{f.title}</h3><p>{f.text}</p></div>)}
-  </div>
+  <Trailer film="moose-call" cover="moose-moon" label="The moose call" />
 
   <h2>Screenshots</h2>
-  <div class="grid">
-    {shots.length
-      ? shots.map((s) => <img src={s} alt={`${site.game} screenshot`} loading="lazy" style="border-radius:10px" />)
-      : [1, 2, 3, 4, 5, 6].map((n) => <div class="shot">Screenshot {n}</div>)}
+  <div class="grid three">
+    {shots.map((s) => <img class="frame" src={`/media/shots/${s.img}.jpg`} width="1280" height="720" alt={s.alt} loading="lazy" />)}
   </div>
-
-  <h2>Platforms and release</h2>
-  <table class="facts">
-    <tr><th>Platform</th><td>Windows PC (Steam) <span class="todo">confirm</span></td></tr>
-    <tr><th>Release</th><td><span class="todo">TODO: window, e.g. "2027"</span></td></tr>
-    <tr><th>Price</th><td><span class="todo">TBA</span></td></tr>
-  </table>
 </Base>

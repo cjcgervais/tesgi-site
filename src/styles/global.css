@@ -86,3 +86,19 @@ table.facts th { color: var(--ink-dim); font-weight: 600; width: 11rem; }
 footer.site { border-top: 1px solid var(--line); padding: 2rem 0; color: var(--ink-dim); font-size: 0.9rem; }
 footer.site .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 footer.site a { color: var(--ink-dim); }
+
+.keyart { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); margin-bottom: 2rem; }
+.grid img { width: 100%; height: auto; }
+.grid.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+.grid.three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.step { margin: 0; background: var(--bg-raised); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.step figcaption { padding: 1rem 1.25rem; }
+.step h3 { margin: 0; }
+.step p { margin: 0.4rem 0 0; }
+.frame { border-radius: var(--radius); }
+.measure, .story { max-width: 42rem; }
+.note { color: var(--ink-dim); font-size: 0.9rem; }
+.story p { font-size: 1.1rem; }
+.story h1 { font-size: clamp(2rem, 5vw, 3rem); }
+.story aside { margin-top: 3rem; }
+.story aside p { font-size: 1rem; }

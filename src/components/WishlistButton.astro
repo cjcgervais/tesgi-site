@@ -1,6 +1,6 @@
 ---
 import { site } from '../site';
+import PlaytestButton from './PlaytestButton.astro';
+// Until the store page exists, the one thing a visitor can do is ask to playtest.
 ---
-{site.steamUrl
-  ? <a class="btn" href={site.steamUrl}>Wishlist on Steam</a>
-  : <a class="btn" aria-disabled="true">Steam page coming soon</a>}
+{site.storeUrl ? <a class="btn" href={site.storeUrl}>Wishlist</a> : <PlaytestButton />}

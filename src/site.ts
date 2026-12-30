@@ -6,8 +6,8 @@ export const site = {
   url: 'https://tesgi.com',
   game: 'Skies of Sudbornia',
   gamePath: '/skies-of-sudbornia/',
-  // TODO: replace with the real Steam store URL once the page exists.
-  steamUrl: '',
+  // The store page's address goes here once it exists.
+  storeUrl: '',
   email: {
     hello: 'hello@tesgi.com',
     press: 'press@tesgi.com',
@@ -20,5 +20,4 @@ export const site = {
     bluesky: '',
     x: '',
   },
-  location: 'British Columbia, Canada',
 };

@@ -1,0 +1,12 @@
+---
+// A film: a still first, the film itself only when the visitor presses play.
+// Files in public/media:
+//   trailer     65 s, 44 MB
+//   moose-call  30 s, 30 MB, cover = moose-moon
+interface Props { film?: string; cover?: string; label?: string }
+const { film = 'trailer', cover = film, label = 'Skies of Sudbornia trailer' } = Astro.props;
+---
+<video class="keyart" controls playsinline preload="none" width="1920" height="804" poster={`/media/${cover}.jpg`} aria-label={label}>
+  <source src={`/media/${film}.mp4`} type="video/mp4" />
+  <a href={`/media/${film}.mp4`}>{label}</a>
+</video>

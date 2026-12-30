@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import WishlistButton from '../components/WishlistButton.astro';
+import Trailer from '../components/Trailer.astro';
 import { site } from '../site';
 
 const posts = Object.values(import.meta.glob('./devlog/*.md', { eager: true })) as any[];
@@ -8,19 +8,15 @@ posts.sort((a, b) => String(b.frontmatter.date).localeCompare(String(a.frontmatt
 const latest = posts.slice(0, 3);
 ---
 <Base>
-  <!-- TODO: swap for key art or a looping trailer clip (public/media/hero.jpg or .mp4) -->
-  <div class="hero"><span class="placeholder">Key art / trailer goes here</span></div>
+  <Trailer />
 
   <h1>{site.game}</h1>
-  <p class="lede">
-    <span class="todo">DRAFT pitch, rewrite in your words:</span>
-    Fly, ride and fight through a frozen Northern Ontario winter: bush planes on skis,
-    snowmachines and a living 1970s mining country.
-  </p>
+  {import.meta.env.DEV && <p class="lede"><span class="todo">Words go here</span></p>}
   <div class="actions">
-    <WishlistButton />
-    <a class="btn ghost" href={site.gamePath}>About the game</a>
+    <a class="btn" href={site.gamePath}>See the game</a>
   </div>
+
+  <a href={site.gamePath} style="display:block;margin-top:2rem"><img class="keyart" src="/media/moose-moon.jpg" width="1920" height="804" alt="A man riding a bull moose along a snowy hilltop, dark against a full moon" loading="lazy" /></a>
 
   <h2>Latest from the devlog</h2>
   <div class="grid">

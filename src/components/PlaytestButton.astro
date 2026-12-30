@@ -1,0 +1,6 @@
+---
+import { site } from '../site';
+const subject = encodeURIComponent(`I want to playtest ${site.game}`);
+const body = encodeURIComponent('My graphics card is:\nI would play with (nobody / 1 friend / a group):\nThe last game I could not stop playing was:\n');
+---
+<a class="btn" href={`mailto:${site.email.hello}?subject=${subject}&body=${body}`}>Ask to playtest</a>

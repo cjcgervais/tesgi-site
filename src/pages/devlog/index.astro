@@ -6,7 +6,7 @@ posts.sort((a, b) => String(b.frontmatter.date).localeCompare(String(a.frontmatt
 ---
 <Base title="Devlog">
   <h1>Devlog</h1>
-  <p class="lede">Notes from the workshop. To add a post, copy a .md file in src/pages/devlog/ and change it.</p>
+  <p class="lede">Notes from the workshop.</p>
   {posts.map((p) => (
     <div class="card" style="margin-bottom:1rem">
       <h3><a href={p.url}>{p.frontmatter.title}</a></h3>

@@ -12,7 +12,8 @@ const path = Astro.url.pathname;
 const nav = [
   { href: site.gamePath, label: site.game },
   { href: '/devlog/', label: 'Devlog' },
-  { href: '/press/', label: 'Press kit' },
+  // Still full of blanks: shown while working on it (npm run dev), not on the live site.
+  ...(import.meta.env.DEV ? [{ href: '/press/', label: 'Press kit' }] : []),
   { href: '/about/', label: 'About' },
   { href: '/contact/', label: 'Contact' },
 ];
@@ -30,6 +31,9 @@ const socials = Object.entries(site.social).filter(([, url]) => url);
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={new URL(path, site.url)} />
+    <meta property="og:image" content={new URL('/media/shots/bush-plane.jpg', site.url)} />
+    <meta property="og:image:alt" content="Skies of Sudbornia: a blue plane above a tiny snow-covered planet" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
   </head>
@@ -51,7 +55,7 @@ const socials = Object.entries(site.social).filter(([, url]) => url);
     </main>
     <footer class="site">
       <div class="wrap">
-        <span>© {new Date().getFullYear()} {site.studio}, {site.studioLong}. {site.location}.</span>
+        <span>© {new Date().getFullYear()} {site.studio}, {site.studioLong}.</span>
         <span>
           <a href={`mailto:${site.email.hello}`}>{site.email.hello}</a>
           {socials.map(([name, url]) => <> · <a href={url}>{name}</a></>)}

@@ -5,9 +5,10 @@ import { site } from '../site';
 <Base title="About">
   <h1>About {site.studio}</h1>
   <p class="lede">{site.studioLong}.</p>
-  <p>
-    <span class="todo">TODO, in your words:</span> who you are, why you make games, why a
-    tiny Earth, and why a winter in Northern Ontario mining country. A photo helps.
-  </p>
-  <p>{site.studio} is based in {site.location}.</p>
+  {import.meta.env.DEV && (
+    <p>
+      <span class="todo">TODO, in your words:</span> who you are, why you make games, why a
+      tiny Earth. No real places, no names.
+    </p>
+  )}
 </Base>
