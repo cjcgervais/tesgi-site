@@ -2,7 +2,7 @@
 // Fill in the TODO values; every page reads from here.
 export const site = {
   studio: 'TESGi',
-  studioLong: 'Tiny Earth Sphere Games Interactive',
+  studioLong: 'Tiny Earth Simulation Games Interactive',
   url: 'https://tesgi.com',
   game: 'Skies of Sudbornia',
   gamePath: '/skies-of-sudbornia/',
