@@ -2,7 +2,7 @@
 // A film: a still first, the film itself only when the visitor presses play.
 // Files in public/media:
 //   trailer     65 s, 44 MB
-//   moose-call  37 s, 27 MB, cover = moose-moon
+//   moose-call  39 s, 28 MB, cover = moose-moon
 interface Props { film?: string; cover?: string; label?: string }
 const { film = 'trailer', cover = film, label = 'Skies of Sudbornia trailer' } = Astro.props;
 ---
