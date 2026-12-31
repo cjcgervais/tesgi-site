@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Testers" description="Sign in for testers." hidden>
+  <h1>Testers</h1>
+  <form id="gate" class="gate">
+    <label>Username <input id="user" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required /></label>
+    <label>Password <input id="pass" name="password" type="password" autocomplete="current-password" required /></label>
+    <label class="show"><input id="show" type="checkbox" /> Show the password</label>
+    <button class="btn" id="go" type="submit">Sign in</button>
+  </form>
+  <div id="open" hidden>
+    <h2 id="name"></h2>
+    <div class="actions">
+      <button class="btn" id="play" type="button" hidden>Play</button>
+      <button class="btn ghost" id="save" type="button">Download</button>
+    </div>
+  </div>
+  <p id="note" role="status"></p>
+</Base>
+
+<style>
+  [hidden] { display: none !important; }
+  .gate { display: grid; gap: 1rem; max-width: 22rem; }
+  .gate label { display: grid; gap: 0.3rem; color: var(--ink-dim); }
+  .gate input:not([type='checkbox']) { font: inherit; padding: 0.7rem 0.8rem; color: var(--ink); background: var(--bg-raised); border: 1px solid var(--line); border-radius: var(--radius); }
+  .gate .show { display: flex; align-items: center; gap: 0.5rem; }
+  button.btn { font: inherit; font-weight: 700; border: 0; cursor: pointer; }
+  button.btn.ghost { border: 1px solid var(--line); }
+  button[disabled] { opacity: 0.55; }
+</style>
+
+<script>
+  // The files on the site are locked. What is typed here is the key: it is used in this browser and sent nowhere.
+  import { scryptAsync } from '@noble/hashes/scrypt.js';
+  import { xchacha20poly1305 } from '@noble/ciphers/chacha.js';
+
+  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const bytes = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const unlock = (key: Uint8Array, box: Uint8Array) => xchacha20poly1305(key, box.subarray(0, 24)).decrypt(box.subarray(24));
+  const get = async (path: string) => { const r = await fetch(path, { cache: 'no-cache' }); if (!r.ok) throw new Error('load'); return r; };
+  const say = (t: string) => { el('note').textContent = t; };
+  const text = new TextDecoder();
+
+  el<HTMLInputElement>('show').onchange = () => { el<HTMLInputElement>('pass').type = el<HTMLInputElement>('show').checked ? 'text' : 'password'; };
+
+  el<HTMLFormElement>('gate').onsubmit = async (e) => {
+    e.preventDefault();
+    const go = el<HTMLButtonElement>('go');
+    if (go.disabled) return;
+    go.disabled = true; say('Checking...');
+    try {
+      const lock = await (await get('/testers/a.json')).json();
+      const typed = new TextEncoder().encode(el<HTMLInputElement>('user').value.trim().toLowerCase() + '\0' + el<HTMLInputElement>('pass').value.trim());
+      const key = await scryptAsync(typed, bytes(lock.salt), { N: lock.N, r: lock.r, p: lock.p, dkLen: 32 });
+      let mine: any = null;
+      for (const box of lock.boxes) { try { mine = JSON.parse(text.decode(unlock(key, bytes(box)))); break; } catch {} }
+      if (!mine) { say('That username and password do not match.'); return; }
+      say('Loading...');
+      const file = unlock(bytes(mine.key), new Uint8Array(await (await get('/testers/a.bin')).arrayBuffer()));
+      el<HTMLInputElement>('pass').value = '';
+      el('gate').hidden = true;
+      el('name').textContent = mine.name; el('open').hidden = false; say('');
+      el('save').onclick = () => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([file as BlobPart], { type: 'text/html' })); a.download = mine.file;
+        document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+      };
+      if (mine.role === 'admin') {
+        el('play').hidden = false;
+        // the game takes over this whole page; a refresh brings the sign in back
+        el('play').onclick = () => { const page = text.decode(file); document.open(); document.write(page); document.close(); };
+      }
+    } catch { say('It could not be loaded. Check the connection and try again.'); } finally { go.disabled = false; }
+  };
+</script>

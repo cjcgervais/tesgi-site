@@ -5,8 +5,9 @@ import { site } from '../site';
 interface Props {
   title?: string;
   description?: string;
+  hidden?: boolean; // kept out of search engines
 }
-const { title, description = `${site.studio}, ${site.studioLong}: the studio behind ${site.game}.` } = Astro.props;
+const { title, description = `${site.studio}, ${site.studioLong}: the studio behind ${site.game}.`, hidden = false } = Astro.props;
 const fullTitle = title ? `${title} | ${site.studio}` : `${site.studio}: ${site.studioLong}`;
 const path = Astro.url.pathname;
 const nav = [
@@ -26,6 +27,7 @@ const socials = Object.entries(site.social).filter(([, url]) => url);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {hidden && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={new URL(path, site.url)} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
