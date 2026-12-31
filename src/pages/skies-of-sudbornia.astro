@@ -20,8 +20,6 @@ const shots = [
   {import.meta.env.DEV && <p class="lede"><span class="todo">Words go here</span></p>}
   <div class="actions"><WishlistButton /></div>
 
-  <Trailer film="moose-call" cover="moose-moon" label="The moose call" />
-
   <h2>Screenshots</h2>
   <div class="grid three">
     {shots.map((s) => <img class="frame" src={`/media/shots/${s.img}.jpg`} width="1280" height="720" alt={s.alt} loading="lazy" />)}
