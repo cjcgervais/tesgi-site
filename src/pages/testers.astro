@@ -13,7 +13,8 @@ import Base from '../layouts/Base.astro';
     <h2 id="name"></h2>
     <div class="actions">
       <button class="btn" id="play" type="button" hidden>Play</button>
-      <button class="btn ghost" id="save" type="button">Download</button>
+      <button class="btn ghost" id="save" type="button">Download for computer</button>
+      <button class="btn ghost" id="savephone" type="button">Download for phone</button>
     </div>
   </div>
   <p id="note" role="status"></p>
@@ -56,20 +57,31 @@ import Base from '../layouts/Base.astro';
       let mine: any = null;
       for (const box of lock.boxes) { try { mine = JSON.parse(text.decode(unlock(key, bytes(box)))); break; } catch {} }
       if (!mine) { say('That username and password do not match.'); return; }
-      say('Loading...');
-      const file = unlock(bytes(mine.key), new Uint8Array(await (await get('/testers/a.bin')).arrayBuffer()));
       el<HTMLInputElement>('pass').value = '';
       el('gate').hidden = true;
       el('name').textContent = mine.name; el('open').hidden = false; say('');
-      el('save').onclick = () => {
+      // one for the computer, one for the phone; each is fetched when it is asked for, and only once
+      const phone = matchMedia('(pointer:coarse)').matches, had: Record<string, Promise<Uint8Array>> = {};
+      const fetched = (path: string) => (had[path] ??= get(path).then((r) => r.arrayBuffer()).then((b) => unlock(bytes(mine.key), new Uint8Array(b))).catch((e) => { delete had[path]; throw e; }));
+      const when = (id: string, path: string, then: (file: Uint8Array) => void) => {
+        const b = el<HTMLButtonElement>(id);
+        b.onclick = async () => {
+          b.disabled = true; say('Loading...');
+          try { const file = await fetched(path); say(''); then(file); } catch { say('It could not be loaded. Check the connection and try again.'); } finally { b.disabled = false; }
+        };
+      };
+      const save = (name: string) => (file: Uint8Array) => {
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([file as BlobPart], { type: 'text/html' })); a.download = mine.file;
+        a.href = URL.createObjectURL(new Blob([file as BlobPart], { type: 'text/html' })); a.download = name;
         document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
       };
+      when('save', '/testers/a.bin', save(mine.file));
+      when('savephone', '/testers/b.bin', save(mine.phone));
+      if (phone) el('save').before(el('savephone'));
       if (mine.role === 'admin') {
         el('play').hidden = false;
         // the game takes over this whole page; a refresh brings the sign in back
-        el('play').onclick = () => { const page = text.decode(file); document.open(); document.write(page); document.close(); };
+        when('play', phone ? '/testers/b.bin' : '/testers/a.bin', (file) => { const page = text.decode(file); document.open(); document.write(page); document.close(); });
       }
     } catch { say('It could not be loaded. Check the connection and try again.'); } finally { go.disabled = false; }
   };
